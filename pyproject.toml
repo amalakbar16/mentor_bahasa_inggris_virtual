@@ -10,8 +10,12 @@ requires-python = ">=3.14"
 dependencies = [
     "google-genai>=2.30.1",
     "loguru>=0.7.3",
+    "markdown-pdf>=1.13.3",
+    "pydantic>=2.14.1",
     "python-dotenv>=1.2.4",
+    "python-telegram-bot[job-queue]>=22.8",
     "supabase>=2.32.0",
+    "telegramify-markdown>=1.4.0",
 ]
 
 [tool.uv]

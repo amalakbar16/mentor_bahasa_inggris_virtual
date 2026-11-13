@@ -4,6 +4,15 @@ load_dotenv()
 
 import os
 
+from pathlib import Path
+
+SRC_DIR = Path(__file__).resolve().parent.parent
+INSTRUCTIONS_DIR = SRC_DIR / "agents" / "instructions"
+DOCS_DIR = SRC_DIR / "docs"
+OUTPUT_DIR = SRC_DIR / "output"
+
+
+
 def _required_env(name: str) -> str:
     """ambil env wajib, apabila gagal, tampilkan pesan error"""
 
@@ -23,3 +32,4 @@ GEMINI_MODEL_TTS = _required_env("GEMINI_MODEL_TTS")
 SUPABASE_URL = _required_env("SUPABASE_URL")
 SUPABASE_KEY = _required_env("SUPABASE_KEY")
 
+TELEGERAM_BOT_TOKEN = _required_env("TELEGRAM_BOT_TOKEN")
