@@ -37,12 +37,15 @@ class ChatRepository:
             logger.debug(f"user {user_id} sudah terdaftar")
             return # berhenti
 
-        result = {
+        result = (
             self.supabase.table("chat_users")
             .insert({
-                "user_id": user_id, "username": username, "chat_id": chat_id
+                "user_id": user_id,
+                "username": username,
+                "chat_id": chat_id,
             })
-        }
+            .execute()
+        )
 
         return result
 

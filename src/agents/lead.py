@@ -64,8 +64,16 @@ class LeadAgent:
             contents=contents
         )
 
-        answer= response.text
-        artifacts_data= artifacts.collect()
+        answer = response.text
+        artifacts_data = artifacts.collect()
+
+        # Simpan respons model ke riwayat chat
+        if answer:
+            self.chat_repository.save_message(
+                user_id=user_id,
+                role="model",
+                message_text=answer
+            )
 
         # handle artifact
         for item in artifacts_data:
@@ -73,21 +81,17 @@ class LeadAgent:
                 user_id=user_id, artifact_path=item["path"]
             )
         
-        collected_artifacts = self.chat_repository.get_last_artifact_by_user_id(
-            user_id=user_id
-        )
-
-        return {"text": answer, "artifacts": collected_artifacts}
+        return {"text": answer, "artifacts": artifacts_data}
 
     def handle_send_voice(self, user_id: int, audio_file_path: str):
         self.chat_repository.save_message(
-                user_id=user_id, 
-                role="user",
-                message_text="[voice note]"
+            user_id=user_id, 
+            role="user",
+            message_text="[voice note]"
         )
 
         evaluation_speaking_result = services.evaluate_speaking(
-            voice_file_path=voice_file_path
+            voice_file_path=audio_file_path
         )
         
         self.chat_repository.save_message(
@@ -98,7 +102,7 @@ class LeadAgent:
 
         return evaluation_speaking_result
 
-    def handel_report(self, user_id: int, username: str, start_date: str, end_date: str):
+    def handle_report(self, user_id: int, username: str, start_date: str, end_date: str):
         self.chat_repository.save_message(
             user_id=user_id,
             role="user",
@@ -121,6 +125,9 @@ class LeadAgent:
         )
 
         return report_file_path
+
+    # Alias untuk kompatibilitas mundur
+    handel_report = handle_report
 
 
 # jelaskan kegunaan dari variabel self.tool pada function handle_send_message?

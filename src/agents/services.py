@@ -191,7 +191,8 @@ def listening_exercise(text: str):
 
     env.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    audio_output_path = env.OUTPUT_DIR / f"listening-{timestamp}.wav"
+    current_timestamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    audio_output_path = env.OUTPUT_DIR / f"listening-{current_timestamp}.wav"
 
     # 1. "model" untuk generate script percakapan dua orang
     generate_script = _listening_generate_script(text=text)
@@ -342,7 +343,8 @@ def generate_report(
     report_content = data.markdown_content
 
     env.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    report_file_path = env.OUTPUT_DIR / f"laporan-belajar-{timestamp}.pdf"
+    current_timestamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    report_file_path = env.OUTPUT_DIR / f"laporan-belajar-{current_timestamp}.pdf"
 
     # pdf_bytes = io.BytesIO()
 

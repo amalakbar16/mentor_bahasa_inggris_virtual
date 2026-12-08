@@ -32,4 +32,5 @@ GEMINI_MODEL_TTS = _required_env("GEMINI_MODEL_TTS")
 SUPABASE_URL = _required_env("SUPABASE_URL")
 SUPABASE_KEY = _required_env("SUPABASE_KEY")
 
-TELEGERAM_BOT_TOKEN = _required_env("TELEGRAM_BOT_TOKEN")
+TELEGRAM_BOT_TOKEN = _required_env("TELEGRAM_BOT_TOKEN")
+TELEGERAM_BOT_TOKEN = TELEGRAM_BOT_TOKEN  # Alias kompatibilitas mundur
